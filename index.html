@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>!!! MARKETING NINJA 3000 !!!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Comic Sans MS","Comic Neue",cursive;background:repeating-linear-gradient(45deg,#ff0 0 30px,#0f0 30px 60px,#f0f 60px 90px);color:#00f;text-align:center;padding-bottom:160px;overflow-x:hidden;cursor:wait}
+h1{font-size:clamp(28px,7vw,64px);color:#f00;text-shadow:4px 4px #0ff,-3px -3px #ff0;margin:10px;transform:rotate(-2deg)}
+h2{background:#000;color:#0f0;font-family:"Times New Roman",serif}
+marquee{background:#f00;color:#ff0;font-size:22px;font-weight:bold;padding:4px}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.caja{background:#c0c0c0;border:8px ridge #f0f;margin:20px auto;padding:10px;max-width:700px}
+p.chiquito{font-size:8px;color:#aaa}
+button{font-family:inherit;cursor:not-allowed;padding:10px 18px;font-size:18px;border:5px outset #888;background:#ddd}
+.gigante{background:#f00;color:#ff0;font-size:30px;animation:latir .8s infinite alternate}
+@keyframes latir{to{transform:scale(1.12) rotate(2deg)}}
+.mini{font-size:9px;border:0;background:none;color:#999;padding:1px;text-decoration:underline}
+input,select{font-family:inherit;margin:5px;padding:6px;background:#800080;color:#8b008b;border:3px dashed #0ff;max-width:90%}
+label{display:block}
+.popup{position:fixed;width:min(330px,92vw);max-height:80vh;overflow:auto;background:#ffe4ff;border:6px double #00f;box-shadow:12px 12px 0 #000;z-index:100;padding:0 10px 12px}
+.barra{background:linear-gradient(90deg,#00007b,#1084d0);color:#fff;display:flex;justify-content:space-between;align-items:center;margin:0 -10px;padding:3px 6px;font-size:13px}
+.x{font-size:8px;padding:0 3px;border-width:1px}
+#cookies{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;z-index:90;padding:10px;border-top:8px solid #f00}
+#reloj{font-size:40px;color:#f00;background:#000;display:inline-block;padding:0 12px}
+#chat{position:fixed;right:5px;bottom:150px;z-index:95;background:#0ff;border:4px solid #000;padding:6px;font-size:14px;max-width:190px}
+#toast{position:fixed;left:5px;top:40%;background:#fff;border:3px solid #090;padding:8px;font-size:13px;z-index:96;display:none;max-width:220px}
+#panico{position:fixed;left:2px;top:2px;z-index:999;font:11px Arial;cursor:pointer;padding:2px 5px;border-width:1px}
+@media (prefers-reduced-motion:reduce){.blink,.gigante{animation:none}}
+</style>
+</head>
+<body>
+<button id="panico" title="Parodia: no envía ni guarda ningún dato">🆘 Salir de la pesadilla (parodia)</button>
+
+<marquee>🔥🔥 ¡¡SOLO QUEDAN 2 CUPOS!! 🔥🔥 MARÍA DE ALGÚN LADO GANÓ $9.999.999 DURMIENDO 🔥🔥 NO CIERRES ESTA PÁGINA 🔥🔥</marquee>
+
+<h1>🚀💰 MARKETING NINJA 3000 💰🚀</h1>
+<h3 class="blink">¡¡¡CONVIÉRTETE EN GURÚ EN 7 MINUTOS!!!</h3>
+<p>Dictado por el <b>Dr. Ing. Coach Brayan Funnel</b>, egresado de la Universidad de su Living.</p>
+
+<div class="caja">
+  <p>⏰ LA OFERTA TERMINA EN:</p>
+  <div id="reloj">00:59</div>
+  <p id="excusa">(de verdad esta vez)</p>
+</div>
+
+<div class="caja">
+  <h2>📚 TEMARIO SECRETO 📚</h2>
+  <p>Módulo 1: Cómo poner MÁS popups</p>
+  <p>Módulo 2: El arte de esconder la X</p>
+  <p>Módulo 3: Suscripciones que no se pueden cancelar</p>
+  <p>Módulo 4: ▓▓▓▓▓▓▓ <button class="mini" data-pop="premium">desbloquear</button></p>
+  <p>Módulo 5: Vender el Módulo 4 otra vez</p>
+</div>
+
+<div class="caja">
+  <h2>PRECIO</h2>
+  <p style="font-size:26px"><s>$999.999</s> <b class="blink">¡¡$4,99!!</b></p>
+  <p class="chiquito">*por hora, más cargo por cargo, más IVA del IVA, renovación automática cada 11 minutos hasta el año 2087. Todo es ficticio.</p>
+  <button class="gigante" data-pop="inscripcion">¡¡COMPRAR YA!!</button>
+  <p><button id="huye">No gracias</button></p>
+</div>
+
+<div class="caja">
+  <h2>FORMULARIO DE INSCRIPCIÓN RÁPIDA</h2>
+  <p>(inventa los datos: nada se envía a ningún lado)</p>
+  <form id="form" autocomplete="off">
+    <label>Apodo inventado <input id="nombre"></label>
+    <label>Tu teléfono <input id="tel" type="range" min="0" max="9999999999" value="0"><br><output id="telv">0</output></label>
+    <label>Fecha de nacimiento (año)
+      <select id="anio"></select></label>
+    <label><input type="checkbox" checked> Quiero 47 correos diarios</label>
+    <label><input type="checkbox" checked> Quiero NO dejar de no recibir ofertas</label>
+    <button type="reset">ENVIAR</button>
+    <button type="submit" class="mini">borrar todo</button>
+  </form>
+</div>
+
+<div id="chat">🤖 <b>BotVendedor:</b> <span id="msj">¿Hola? ¿Holaaa?</span><br><button class="mini" data-pop="baja">cancelar suscripción</button></div>
+<div id="toast"></div>
+
+<div id="cookies">
+  🍪 Usamos cookies, galletitas, bizcochos y tu alma.<br>
+  <button class="gigante" id="aceptar">ACEPTAR TODO</button>
+  <button class="mini" id="rechazar">rechazar (1 de 4812)</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const azar = a => a[Math.floor(Math.random() * a.length)];
+let libre = false, rechazos = 1, intentosBaja = 0, huidas = 0;
+const timers = [];
+
+const POPUPS = {
+  news:['📧 ¡SUSCRÍBETE!','Recibe nuestro newsletter sobre nuestros otros newsletters.',[['SÍ, OBVIO','news2'],['No, prefiero ser pobre y triste','verguenza']]],
+  news2:['📬 ¡Genial!','Ahora suscríbete para confirmar tu suscripción.',[['Confirmar','news'],['Confirmar pero distinto','premium']]],
+  verguenza:['😢 ¿Seguro?','Brayan va a llorar. Su perro también.',[['Está bien, me suscribo','news2'],['Que lloren','ruleta']]],
+  ruleta:['🎰 ¡GANASTE!','Eres el visitante 1.000.000 (igual que todos). Premio: un 0,5% de descuento.',[['RECLAMAR','premium']]],
+  premium:['👑 PLAN DIAMANTE ULTRA','Para ver este contenido necesitas Premium. Para ver Premium necesitas Premium+.',[['Premium+ $19,99','captcha'],['Premium++ $19,98','captcha']]],
+  inscripcion:['🛒 CARRITO','Agregamos por ti: seguro anticaídas, taza de Brayan (x14) y un curso de cómo devolver tazas.',[['Pagar','captcha'],['Agregar más tazas','inscripcion']]],
+  captcha:['🤖 ¿Eres humano?','Selecciona todas las imágenes donde veas SINERGIA:<br><span style="font-size:40px">🥔 🚲 🧦</span>',[['🥔','mal'],['🚲','mal'],['🧦','mal']]],
+  mal:['❌ INCORRECTO','La sinergia estaba detrás de la papa.',[['Reintentar','captcha'],['Comprar la respuesta','premium']]],
+  notif:['🔔 ¿Permitir notificaciones?','Solo 300 por hora.',[['Permitir','news'],['Permitir más tarde','news']]]
+};
+
+function popup(id){
+  if (libre) return;
+  if (id === 'baja') return baja();
+  const [titulo, texto, botones] = POPUPS[id];
+  crear(titulo, texto, botones.map(([t, sig]) => [t, () => popup(sig)]));
+}
+
+function crear(titulo, texto, botones){
+  const abiertos = document.querySelectorAll('.popup');
+  if (abiertos.length >= 6) abiertos[0].remove();
+  const d = document.createElement('div');
+  d.className = 'popup';
+  d.innerHTML = `<div class="barra"><b>${titulo}</b><button class="x">x</button></div><p>${texto}</p>`;
+  botones.forEach(([t, fn], i) => {
+    const b = document.createElement('button');
+    b.textContent = t;
+    if (i) b.className = 'mini';
+    b.onclick = () => { d.remove(); fn(); };
+    d.append(b, document.createElement('br'));
+  });
+  // La X abre otro popup... la mayoría de las veces
+  d.querySelector('.x').onclick = () => { d.remove(); if (Math.random() < .6) popup(azar(['news','notif','ruleta'])); };
+  document.body.append(d);
+  d.style.left = Math.random() * Math.max(0, innerWidth - d.offsetWidth) + 'px';
+  d.style.top = 25 + Math.random() * Math.max(0, innerHeight - d.offsetHeight - 30) + 'px';
+}
+
+function baja(){
+  const pasos = [
+    '¿Quieres cancelar? Escríbenos por fax.',
+    '¿Seguro que no quieres NO cancelar la cancelación?',
+    'Para darte de baja, primero date de alta en el área de bajas.',
+    'Tu solicitud será procesada en 8 a 10 años hábiles.'
+  ];
+  const t = pasos[intentosBaja++ % pasos.length];
+  crear('🚪 BAJA (ja)', t, [['SEGUIR SUSCRIPTO', () => popup('news2')], ['continuar con la baja', baja]]);
+}
+
+document.querySelectorAll('[data-pop]').forEach(b => b.onclick = () => popup(b.dataset.pop));
+
+// Botón que se escapa (se rinde después de 8 veces)
+const huye = $('#huye');
+function escapar(){
+  if (libre || huidas++ >= 8) return;
+  huye.style.position = 'fixed';
+  huye.style.zIndex = 80;
+  huye.style.left = Math.random() * (innerWidth - 130) + 'px';
+  huye.style.top = 40 + Math.random() * (innerHeight - 220) + 'px';
+}
+huye.onpointerenter = escapar;
+huye.onclick = () => popup('verguenza');
+
+// Contador que nunca termina
+let seg = 59;
+timers.push(setInterval(() => {
+  if (--seg < 0) { seg = 59; $('#excusa').textContent = azar(['¡Te la extendimos! Qué suerte.','Ahora sí es la última.','El reloj se tropezó.']); }
+  $('#reloj').textContent = '00:' + String(seg).padStart(2, '0');
+}, 1000));
+
+// Cookies
+$('#aceptar').onclick = () => { $('#cookies').remove(); popup('notif'); };
+$('#rechazar').onclick = e => {
+  rechazos += 1;
+  e.target.textContent = `rechazar (${rechazos} de 4812)`;
+  if (rechazos % 4 === 0) popup('verguenza');
+};
+
+// Formulario hostil
+for (let a = 1900; a <= 2026; a++) $('#anio').add(new Option(a, a));
+$('#anio').onwheel = null;
+$('#tel').oninput = e => $('#telv').textContent = e.target.value;
+$('#form').onsubmit = e => { e.preventDefault(); e.target.reset(); $('#telv').textContent = 0; };
+$('#form').onreset = () => setTimeout(() => {
+  $('#telv').textContent = 0;
+  crear('⚠️ ERROR 418', 'Tu apodo debe tener una mayúscula, un jeroglífico y la sangre de un community manager. Borramos todo, por las dudas.', [['Gracias', () => {}]]);
+});
+$('#nombre').onkeydown = e => { if (Math.random() < .2) { e.preventDefault(); e.target.value = e.target.value.slice(0, -1); } };
+
+// Molestias periódicas
+timers.push(setInterval(() => popup(azar(['news','notif','ruleta','premium'])), 9000));
+timers.push(setInterval(() => $('#msj').textContent = azar(['¿Sigues ahí? Te veo.','Tengo cuotas que cumplir.','¿Viste las tazas?','Escribiendo... (hace 3 horas)']), 4000));
+timers.push(setInterval(() => {
+  const t = $('#toast');
+  t.textContent = '✅ ' + azar(['Kevin','Susana','Un señor','Tu ex']) + ' acaba de comprar ' + azar(['el curso','14 tazas','humo premium']);
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}, 6000));
+setTimeout(() => popup('news'), 2500);
+
+// Título que ruega al cambiar de pestaña
+document.addEventListener('visibilitychange', () => {
+  if (!libre) document.title = document.hidden ? '😭 ¡¡VUELVE!!' : '!!! MARKETING NINJA 3000 !!!';
+});
+
+// Salida de emergencia: botón o tecla Esc
+function salir(){
+  libre = true;
+  timers.forEach(clearInterval);
+  document.querySelectorAll('.popup,#cookies,#chat,#toast,marquee').forEach(n => n.remove());
+  document.querySelectorAll('.blink,.gigante').forEach(n => n.classList.remove('blink','gigante'));
+  huye.style.position = 'static';
+  document.body.style.cssText = 'background:#fff;color:#222;font-family:system-ui;cursor:auto';
+  document.title = 'Libertad';
+  $('#panico').textContent = '😌 Eres libre (recarga para volver a sufrir)';
+}
+$('#panico').onclick = salir;
+addEventListener('keydown', e => { if (e.key === 'Escape') salir(); });
+</script>
+</body>
+</html>
